@@ -17,16 +17,26 @@ h2 i,.g i{color:var(--ac);vertical-align:-3px}.g i{font-size:2.2rem;display:bloc
 a.b{transition:transform .2s}a.b:hover{transform:translateY(-2px)}
 ol.p{list-style:none;padding:0;margin:0}.p li{display:flex;gap:12px;align-items:center;margin:14px 0}.p i{font-size:1.5rem;background:var(--sun);color:#17233f;border-radius:12px;padding:10px}
 footer{text-align:center;padding:24px}footer a{color:var(--ac);font-weight:700}
+.lbl{display:block;font-weight:700;margin-bottom:10px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips button{font:700 1rem Figtree,sans-serif;padding:10px;border-radius:12px;border:2px solid #8885;background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:var(--on)}
+.monto{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border:2px solid #8885;border-radius:14px;font:700 1.8rem 'Baloo 2',sans-serif}
+.monto:focus-within{border-color:var(--ac)}.monto input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit}
+#split{padding:12px;border-radius:12px;background:#8881}
+.terms{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:2px solid #8885;border-radius:14px;cursor:pointer}
+.terms input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ac)}.terms:has(input:checked){border-color:var(--ac)}.terms a{color:var(--ac)}
 </style></head><body>
 <header><i class="bx bxs-dog hero"></i><p><b>PetPan</b> by ales.bol</p><h1>Un plato de comida para un perrito de la calle</h1><p>Con tu donación, PetPan compra alimento, lo entrega y documenta cada jornada en video.</p><a class="b" href="#donar"><i class="bx bxs-donate-heart"></i> Donar ahora</a></header>
 <main>
 <h2><i class="bx bx-pie-chart-alt-2"></i> A dónde va tu aporte</h2>
 <div class="bar"><div class="a">70% perritos</div><div class="c">30% PetPan</div></div>
-<p>De cada $5, $3,50 se convierten en comida y $1,50 cubren el trabajo del responsable de PetPan, transporte y grabación.</p>
+<p>De cada Bs 50, Bs 35 se convierten en comida y Bs 15 cubren el trabajo del responsable de PetPan, transporte y grabación.</p>
 <h2 id="donar"><i class="bx bxs-donate-heart"></i> Donar</h2>
-<div class="box qr"><p><label>Monto a donar ($) <input id="m" type="number" min="1" step="any" value="5" style="font:inherit;width:6em;padding:6px"></label></p>
+<div class="box qr"><label class="lbl" for="m">¿Cuánto quieres donar?</label>
+<div class="chips"><button type="button" data-v="50">Bs 50</button><button type="button" data-v="100">Bs 100</button><button type="button" data-v="200">Bs 200</button><button type="button" data-v="500">Bs 500</button></div>
+<div class="monto"><span>Bs</span><input id="m" type="number" min="50" max="500" step="any" value="50" inputmode="decimal"></div>
 <p id="split" aria-live="polite"></p>
-<p><label><input type="checkbox" id="ok" autocomplete="off"> He leído y acepto los <a href="#terminos" onclick="document.getElementById('terminos').open=true">términos y condiciones</a>.</label></p>
+<label class="terms"><input type="checkbox" id="ok" autocomplete="off"><span>He leído y acepto los <a href="#terminos" onclick="document.getElementById('terminos').open=true">términos y condiciones</a>.</span></label>
 <p id="aviso">Marca la casilla para ver el QR.</p><div id="pago" hidden><img src="qr.png" alt="Código QR para donar" onerror="this.outerHTML='<p>QR de donación disponible muy pronto.</p>'"><p>Escanea desde la app de tu banco y envía tu comprobante.</p><a class="b" id="wa" target="_blank"><i class="bx bxl-whatsapp"></i> Enviar comprobante</a></div></div>
 <details class="box" id="terminos"><summary><b><i class="bx bx-shield-quarter"></i> Términos y condiciones</b></summary>
 <ol>
@@ -45,7 +55,7 @@ footer{text-align:center;padding:24px}footer a{color:var(--ac);font-weight:700}
 <footer><a href="https://www.tiktok.com/@ales.bol" target="_blank"><i class="bx bxl-tiktok"></i> by ales.bol</a><p>PetPan es una iniciativa personal de ales.bol. No es una fundación ni una ONG.</p></footer>
 <script>
 // ===== EDITA AQUÍ =====
-const WHATSAPP="591XXXXXXXX"; // tu número
+const WHATSAPP="59172777632"; // número de WhatsApp
 // Una línea por entrega. Ejemplo:
 // {fecha:"10/01/2027",zona:"Zona sur",perritos:15,kilos:5,video:"https://..."},
 const ENTREGAS=[
@@ -56,11 +66,14 @@ $('tot').innerHTML=[['Entregas',ENTREGAS.length,'bxs-truck'],['Platos servidos',
 $('tabla').innerHTML=ENTREGAS.length?ENTREGAS.map(x=>`<p><b>${x.fecha}, ${x.zona}</b><br>${x.perritos} perritos, ${x.kilos} kg. <a href="${x.video}">Ver video</a></p>`).join(''):'<p>La primera entrega aparecerá aquí, con su video.</p>';
 const w=(i,m)=>$(i).href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);
 w('wa','Hola, hice una donación a PetPan. Aquí va mi comprobante.');w('sp','Hola, quiero patrocinar una entrega de PetPan.');
-const usd=n=>'$'+n.toFixed(2);
+const usd=n=>'Bs '+n.toFixed(2).replace('.',',');
 function calc(){const v=Math.max(0,+$('m').value||0),d=Math.round(v*70)/100;
 $('split').textContent='Para comida de los perritos: '+usd(d)+'. Para PetPan (trabajo y transporte): '+usd(v-d)+'.';
 $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, doné '+usd(v)+' a PetPan. Acepto los términos y condiciones: '+usd(d)+' para comida y '+usd(v-d)+' para PetPan. Aquí va mi comprobante.')}
 $('m').oninput=()=>{$('ok').checked=false;show();calc()};
-function show(){$('pago').hidden=!$('ok').checked;$('aviso').hidden=$('ok').checked}
-$('ok').onchange=show;calc();
+function show(){const v=+$('m').value,valido=v>=50&&v<=500,listo=valido&&$('ok').checked;$('pago').hidden=!listo;$('aviso').hidden=listo;$('aviso').textContent=valido?'Marca la casilla para ver el QR.':'El monto debe estar entre Bs 50 y Bs 500.';$('split').hidden=!valido}
+const chips=[...document.querySelectorAll('.chips button')],mark=()=>chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('m').value));
+chips.forEach(b=>b.onclick=()=>{$('m').value=b.dataset.v;$('m').oninput()});$('m').addEventListener('input',mark);
+const base=$('m').oninput;$('m').oninput=()=>{base();mark()};
+$('ok').onchange=show;calc();mark();
 </script></body></html>
