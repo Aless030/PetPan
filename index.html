@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PetPan: comida para perritos de la calle</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233f;--ac:#2749c9;--on:#fff;--sun:#ffc83d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1528;--card:#19233d;--ink:#e9eefb;--ac:#8fa8ff;--on:#0e1528}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,sans-serif}
+main,header{max-width:680px;margin:0 auto;padding:24px 20px}h1,h2{font-family:'Baloo 2',sans-serif;line-height:1.15}h1{font-size:2.7rem;margin:8px 0}h2{margin:40px 0 12px}
+a.b{display:inline-block;background:var(--ac);color:var(--on);padding:12px 20px;border-radius:30px;font-weight:700;text-decoration:none}
+.box{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}
+.bar{display:flex;border-radius:10px;overflow:hidden;font-weight:700}.bar div{padding:12px}.a{width:70%;background:var(--sun);color:#17233f}.c{width:30%;background:var(--ac);color:var(--on)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.g b{display:block;font:700 1.8rem 'Baloo 2',sans-serif}
+.qr{text-align:center}.qr img{width:100%;max-width:260px}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #8886}#tabla a{color:var(--ac)}
+h2 i,.g i{color:var(--ac);vertical-align:-3px}.g i{font-size:2.2rem;display:block}.g .box{text-align:center}
+.hero{font-size:4.5rem;color:var(--sun)}.box{box-shadow:0 8px 24px #0001}
+a.b{transition:transform .2s}a.b:hover{transform:translateY(-2px)}
+ol.p{list-style:none;padding:0;margin:0}.p li{display:flex;gap:12px;align-items:center;margin:14px 0}.p i{font-size:1.5rem;background:var(--sun);color:#17233f;border-radius:12px;padding:10px}
+footer{text-align:center;padding:24px}footer a{color:var(--ac);font-weight:700}
+</style></head><body>
+<header><i class="bx bxs-dog hero"></i><p><b>PetPan</b> by ales.bol</p><h1>Un plato de comida para un perrito de la calle</h1><p>Tú donas, yo compro la comida, la entrego y lo grabo.</p><a class="b" href="#donar"><i class="bx bxs-donate-heart"></i> Donar ahora</a></header>
+<main>
+<h2><i class="bx bx-pie-chart-alt-2"></i> A dónde va tu aporte</h2>
+<div class="bar"><div class="a">70% comida</div><div class="c">30% trabajo</div></div>
+<p>De cada $5, $3,50 se convierten en comida y $1,50 cubren mi trabajo, transporte y grabación.</p>
+<h2 id="donar"><i class="bx bxs-donate-heart"></i> Donar</h2>
+<div class="box qr"><img src="qr.png" alt="Código QR para donar" onerror="this.outerHTML='<p>QR de donación disponible muy pronto.</p>'"><p>Escanea desde la app de tu banco y envía tu comprobante.</p><a class="b" id="wa" target="_blank"><i class="bx bxl-whatsapp"></i> Enviar comprobante</a></div>
+<h2><i class="bx bxs-trophy"></i> Lo que logramos juntos</h2><div class="g" id="tot"></div>
+<div class="box" id="tabla"></div>
+<h2><i class="bx bx-list-check"></i> Cómo funciona</h2><div class="box"><ol class="p"><li><i class="bx bx-qr-scan"></i>Donas por QR.</li><li><i class="bx bxs-shopping-bag"></i>Compro la comida.</li><li><i class="bx bxs-bowl-hot"></i>La entrego a los perritos.</li><li><i class="bx bx-video"></i>Publico el video cada semana.</li></ol></div>
+<h2><i class="bx bx-store"></i> Patrocinadores</h2><div class="box"><p>¿Tienes una veterinaria o tienda de mascotas? Apoya una entrega y aparece aquí.</p><a class="b" id="sp" target="_blank"><i class="bx bxl-whatsapp"></i> Quiero patrocinar</a></div>
+</main>
+<footer><a href="https://www.tiktok.com/@ales.bol" target="_blank"><i class="bx bxl-tiktok"></i> by ales.bol</a></footer>
+<script>
+// ===== EDITA AQUÍ =====
+const WHATSAPP="591XXXXXXXX"; // tu número
+// Una línea por entrega. Ejemplo:
+// {fecha:"10/01/2027",zona:"Zona sur",perritos:15,kilos:5,video:"https://..."},
+const ENTREGAS=[
+];
+// ======================
+const $=i=>document.getElementById(i),sum=k=>ENTREGAS.reduce((s,x)=>s+x[k],0);
+$('tot').innerHTML=[['Entregas',ENTREGAS.length,'bxs-truck'],['Platos servidos',sum('perritos'),'bxs-bowl-hot'],['Kilos de comida',sum('kilos'),'bxs-package']].map(([t,n,c])=>`<div class="box"><i class="bx ${c}"></i>${t}<b>${n}</b></div>`).join('');
+$('tabla').innerHTML=ENTREGAS.length?ENTREGAS.map(x=>`<p><b>${x.fecha}, ${x.zona}</b><br>${x.perritos} perritos, ${x.kilos} kg. <a href="${x.video}">Ver video</a></p>`).join(''):'<p>La primera entrega aparecerá aquí, con su video.</p>';
+const w=(i,m)=>$(i).href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);
+w('wa','Hola, hice una donación a PetPan. Aquí va mi comprobante.');w('sp','Hola, quiero patrocinar una entrega de PetPan.');
+</script></body></html>
