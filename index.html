@@ -18,19 +18,31 @@ a.b{transition:transform .2s}a.b:hover{transform:translateY(-2px)}
 ol.p{list-style:none;padding:0;margin:0}.p li{display:flex;gap:12px;align-items:center;margin:14px 0}.p i{font-size:1.5rem;background:var(--sun);color:#17233f;border-radius:12px;padding:10px}
 footer{text-align:center;padding:24px}footer a{color:var(--ac);font-weight:700}
 </style></head><body>
-<header><i class="bx bxs-dog hero"></i><p><b>PetPan</b> by ales.bol</p><h1>Un plato de comida para un perrito de la calle</h1><p>Tú donas, yo compro la comida, la entrego y lo grabo.</p><a class="b" href="#donar"><i class="bx bxs-donate-heart"></i> Donar ahora</a></header>
+<header><i class="bx bxs-dog hero"></i><p><b>PetPan</b> by ales.bol</p><h1>Un plato de comida para un perrito de la calle</h1><p>Con tu donación, PetPan compra alimento, lo entrega y documenta cada jornada en video.</p><a class="b" href="#donar"><i class="bx bxs-donate-heart"></i> Donar ahora</a></header>
 <main>
 <h2><i class="bx bx-pie-chart-alt-2"></i> A dónde va tu aporte</h2>
-<div class="bar"><div class="a">70% comida</div><div class="c">30% trabajo</div></div>
-<p>De cada $5, $3,50 se convierten en comida y $1,50 cubren mi trabajo, transporte y grabación.</p>
+<div class="bar"><div class="a">70% perritos</div><div class="c">30% PetPan</div></div>
+<p>De cada $5, $3,50 se convierten en comida y $1,50 cubren el trabajo del responsable de PetPan, transporte y grabación.</p>
 <h2 id="donar"><i class="bx bxs-donate-heart"></i> Donar</h2>
-<div class="box qr"><img src="qr.png" alt="Código QR para donar" onerror="this.outerHTML='<p>QR de donación disponible muy pronto.</p>'"><p>Escanea desde la app de tu banco y envía tu comprobante.</p><a class="b" id="wa" target="_blank"><i class="bx bxl-whatsapp"></i> Enviar comprobante</a></div>
+<div class="box qr"><p><label>Monto a donar ($) <input id="m" type="number" min="1" step="any" value="5" style="font:inherit;width:6em;padding:6px"></label></p>
+<p id="split" aria-live="polite"></p>
+<p><label><input type="checkbox" id="ok" autocomplete="off"> He leído y acepto los <a href="#terminos" onclick="document.getElementById('terminos').open=true">términos y condiciones</a>.</label></p>
+<p id="aviso">Marca la casilla para ver el QR.</p><div id="pago" hidden><img src="qr.png" alt="Código QR para donar" onerror="this.outerHTML='<p>QR de donación disponible muy pronto.</p>'"><p>Escanea desde la app de tu banco y envía tu comprobante.</p><a class="b" id="wa" target="_blank"><i class="bx bxl-whatsapp"></i> Enviar comprobante</a></div></div>
+<details class="box" id="terminos"><summary><b><i class="bx bx-shield-quarter"></i> Términos y condiciones</b></summary>
+<ol>
+<li><b>Responsable.</b> PetPan es una iniciativa independiente de ales.bol. No está constituida como fundación ni ONG.</li>
+<li><b>Destino de los aportes.</b> El 70% de cada donación se destina a alimento para perritos de la calle. El 30% remunera el trabajo del responsable y cubre transporte y grabación.</li>
+<li><b>Carácter voluntario.</b> La donación es libre y no genera factura ni beneficio tributario para el donante.</li>
+<li><b>Devoluciones.</b> Las donaciones no son reembolsables, salvo envío duplicado o por error, comunicado dentro de las 48 horas.</li>
+<li><b>Evidencia.</b> PetPan publica videos de las entregas. Las fechas pueden variar según los fondos reunidos.</li>
+<li><b>Datos personales.</b> Los datos del comprobante se usan solo para verificar el aporte y no se publican sin autorización.</li>
+</ol></details>
 <h2><i class="bx bxs-trophy"></i> Lo que logramos juntos</h2><div class="g" id="tot"></div>
 <div class="box" id="tabla"></div>
-<h2><i class="bx bx-list-check"></i> Cómo funciona</h2><div class="box"><ol class="p"><li><i class="bx bx-qr-scan"></i>Donas por QR.</li><li><i class="bx bxs-shopping-bag"></i>Compro la comida.</li><li><i class="bx bxs-bowl-hot"></i>La entrego a los perritos.</li><li><i class="bx bx-video"></i>Publico el video cada semana.</li></ol></div>
+<h2><i class="bx bx-list-check"></i> Cómo funciona</h2><div class="box"><ol class="p"><li><i class="bx bx-qr-scan"></i>Donas por QR.</li><li><i class="bx bxs-shopping-bag"></i>PetPan compra el alimento.</li><li><i class="bx bxs-bowl-hot"></i>Lo entrega a los perritos.</li><li><i class="bx bx-video"></i>Publica el video cada semana.</li></ol></div>
 <h2><i class="bx bx-store"></i> Patrocinadores</h2><div class="box"><p>¿Tienes una veterinaria o tienda de mascotas? Apoya una entrega y aparece aquí.</p><a class="b" id="sp" target="_blank"><i class="bx bxl-whatsapp"></i> Quiero patrocinar</a></div>
 </main>
-<footer><a href="https://www.tiktok.com/@ales.bol" target="_blank"><i class="bx bxl-tiktok"></i> by ales.bol</a></footer>
+<footer><a href="https://www.tiktok.com/@ales.bol" target="_blank"><i class="bx bxl-tiktok"></i> by ales.bol</a><p>PetPan es una iniciativa personal de ales.bol. No es una fundación ni una ONG.</p></footer>
 <script>
 // ===== EDITA AQUÍ =====
 const WHATSAPP="591XXXXXXXX"; // tu número
@@ -44,4 +56,11 @@ $('tot').innerHTML=[['Entregas',ENTREGAS.length,'bxs-truck'],['Platos servidos',
 $('tabla').innerHTML=ENTREGAS.length?ENTREGAS.map(x=>`<p><b>${x.fecha}, ${x.zona}</b><br>${x.perritos} perritos, ${x.kilos} kg. <a href="${x.video}">Ver video</a></p>`).join(''):'<p>La primera entrega aparecerá aquí, con su video.</p>';
 const w=(i,m)=>$(i).href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);
 w('wa','Hola, hice una donación a PetPan. Aquí va mi comprobante.');w('sp','Hola, quiero patrocinar una entrega de PetPan.');
+const usd=n=>'$'+n.toFixed(2);
+function calc(){const v=Math.max(0,+$('m').value||0),d=Math.round(v*70)/100;
+$('split').textContent='Para comida de los perritos: '+usd(d)+'. Para PetPan (trabajo y transporte): '+usd(v-d)+'.';
+$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, doné '+usd(v)+' a PetPan. Acepto los términos y condiciones: '+usd(d)+' para comida y '+usd(v-d)+' para PetPan. Aquí va mi comprobante.')}
+$('m').oninput=()=>{$('ok').checked=false;show();calc()};
+function show(){$('pago').hidden=!$('ok').checked;$('aviso').hidden=$('ok').checked}
+$('ok').onchange=show;calc();
 </script></body></html>
